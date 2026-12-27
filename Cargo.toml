@@ -1,0 +1,32 @@
+[package]
+name = "nts_radio"
+version = "0.4.3"
+edition = "2021"
+license = "MIT"
+description = "NTS Radio 1 & 2 as real radio stations in GTA VI (Xbox Series 1.0.2.1 under VODKA), a ViceHook plugin"
+publish = false
+
+[lib]
+name = "nts_radio"
+crate-type = ["cdylib"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "1"
+ureq = { version = "3", default-features = false, features = ["native-tls", "gzip"] }
+symphonia = { version = "0.6", default-features = false, features = ["mp3"] }
+rubato = "0.16"
+image = { version = "0.25", default-features = false, features = ["png"] }
+flate2 = { version = "1", default-features = false, features = ["rust_backend"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "unwind"
+strip = true
+debug = false
+
+[profile.dev]
+panic = "unwind"
